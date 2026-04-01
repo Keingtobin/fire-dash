@@ -6,7 +6,7 @@ import './Map.css'
 
 const SIM_TIME_MIN = 60
 
-function Map({ simTime }) {
+function Map({ simTime, fireId, fireCenter }) {
 
   const mapRef = useRef()
   const mapContainerRef = useRef()
@@ -14,12 +14,14 @@ function Map({ simTime }) {
 
   useEffect(() => {
     mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN
-    // Teller County, Colorado bounding box [SW, NE]
-    const TELLER_COUNTY_BOUNDS = [[-105.56, 38.59], [-104.93, 39.01]]
+    // Max bounds, slightly larger than Teller County
+    const MAX_BOUNDS = [[-106.56, 37.59], [-103.93, 40.01]]
 
     mapRef.current = new mapboxgl.Map({
       container: mapContainerRef.current,
-      maxBounds: TELLER_COUNTY_BOUNDS,
+      center: [-105.25, 38.80],
+      zoom: 12,
+      maxBounds: MAX_BOUNDS,
     })
 
     mapRef.current.on('load', () => {
@@ -27,7 +29,7 @@ function Map({ simTime }) {
 
       mapRef.current.addSource('fire-perimeters', {
         type: 'geojson',
-        data: '/fire_simp_1.geojson',
+        data: `/fire_simp_${fireId}.geojson`,
       })
 
       mapRef.current.addLayer({
@@ -53,6 +55,16 @@ function Map({ simTime }) {
       mapRef.current.remove()
     }
   }, [])
+
+  useEffect(() => {
+    if (!mapLoaded.current) return
+    mapRef.current.getSource('fire-perimeters').setData(`/fire_simp_${fireId}.geojson`)
+  }, [fireId])
+
+  useEffect(() => {
+    if (!mapLoaded.current || !fireCenter) return
+    mapRef.current.flyTo({ center: fireCenter, zoom: 12 })
+  }, [fireCenter])
 
   useEffect(() => {
     if (!mapLoaded.current) return

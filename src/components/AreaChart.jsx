@@ -5,9 +5,13 @@ function AreaChart({ areaBySimTime, simTime }) {
   const [acres, setAcres] = useState(0)
 
   useEffect(() => {
+    setAcres(0)
+  }, [areaBySimTime])
+
+  useEffect(() => {
     const current = areaBySimTime[simTime]
     if (current !== undefined) {
-      setAcres(prev => Math.max(prev, current))
+      setAcres(current)
     }
   }, [simTime, areaBySimTime])
 
