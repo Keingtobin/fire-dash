@@ -1,0 +1,26 @@
+.area-chart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  background-color: rgb(35 55 75 / 90%);
+  color: #fff;
+  font-family: monospace;
+  padding: 10px 16px;
+  border-radius: 6px;
+  min-width: 160px;
+  text-align: center;
+}
+
+.area-chart-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+.area-chart-value {
+  font-size: 22px;
+  font-weight: bold;
+}
